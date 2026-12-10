@@ -240,7 +240,7 @@ async function tgSend(text){
   const j=await r.json();if(!j.ok)throw new Error(j.description||"ส่งไม่สำเร็จ");
 }
 function when(e){const [y,m,d]=e.date.split("-").map(Number);const [h,mi]=(e.time||"08:00").split(":").map(Number);return new Date(y,m-1,d,h,mi)}
-function msg(e){const t=when(e);return "🔔 "+e.title+"\n📅 "+t.getDate()+" "+M[t.getMonth()]+" "+(t.getFullYear()+543)+(e.time?" เวลา "+e.time:" (ทั้งวัน)")}
+function msg(e){const t=when(e);return "⏰ "+e.title+"\n🗓 "+t.getDate()+" "+M[t.getMonth()]+" "+(t.getFullYear()+543)+(e.time?" เวลา "+e.time:" (ทั้งวัน)")}
 let busy=false;
 async function tick(){
   if(busy||!tg.token||!tg.chat)return;
